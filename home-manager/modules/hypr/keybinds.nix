@@ -40,7 +40,7 @@ in
       { _args = [ "${mainMod} + M" (lib.generators.mkLuaInline "hl.dsp.exit()") ]; }
       { _args = [ "${mainMod} + E" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${yazi}\")") ]; }
       { _args = [ "${mainMod} + SHIFT + E" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${fileManager}\")") ]; }
-      { _args = [ "${mainMod} + K" (lib.generators.mkLuaInline "hl.dsp.window.float({ action = \"toggle\" })") ]; }
+      { _args = [ "${mainMod} + SPACE" (lib.generators.mkLuaInline "hl.dsp.window.float({ action = \"toggle\" })") ]; }
       { _args = [ "${mainMod} + Y" (lib.generators.mkLuaInline "hl.dsp.window.pin()") ]; }
       { _args = [ "${mainMod} + F" (lib.generators.mkLuaInline "hl.dsp.window.fullscreen(1)") ]; }
 
@@ -52,15 +52,15 @@ in
       { _args = [ "${mainMod} + SHIFT + Z" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"pkill waybar && waybar &\")") ]; }
       { _args = [ "${mainMod} + S" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${pkgs.hyprshot}/bin/hyprshot -m region -o $HOME/Pictures/Screenshots\")") ]; }
       { _args = [ "${mainMod} + SHIFT + S" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${screenshotSwappyScript}\")") ]; }
-      { _args = [ "${mainMod} + left" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'l' })") ]; }
-      { _args = [ "${mainMod} + right" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'r' })") ]; }
-      { _args = [ "${mainMod} + up" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'u' })") ]; }
-      { _args = [ "${mainMod} + down" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'd' })") ]; }
+      { _args = [ "${mainMod} + H" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'l' })") ]; }
+      { _args = [ "${mainMod} + J" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'd' })") ]; }
+      { _args = [ "${mainMod} + K" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'u' })") ]; }
+      { _args = [ "${mainMod} + L" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'r' })") ]; }
 
-      { _args = [ "${mainMod} + SHIFT + left" (lib.generators.mkLuaInline "hl.dsp.window.move({ direction = 'l' })") ]; }
-      { _args = [ "${mainMod} + SHIFT + right" (lib.generators.mkLuaInline "hl.dsp.window.move({ direction = 'r' })") ]; }
-      { _args = [ "${mainMod} + SHIFT + up" (lib.generators.mkLuaInline "hl.dsp.window.move({ direction = 'u' })") ]; }
-      { _args = [ "${mainMod} + SHIFT + down" (lib.generators.mkLuaInline "hl.dsp.window.move({ direction = 'd' })") ]; }
+      { _args = [ "${mainMod} + SHIFT + H" (lib.generators.mkLuaInline "hl.dsp.window.move({ direction = 'l' })") ]; }
+      { _args = [ "${mainMod} + SHIFT + J" (lib.generators.mkLuaInline "hl.dsp.window.move({ direction = 'd' })") ]; }
+      { _args = [ "${mainMod} + SHIFT + K" (lib.generators.mkLuaInline "hl.dsp.window.move({ direction = 'u' })") ]; }
+      { _args = [ "${mainMod} + SHIFT + L" (lib.generators.mkLuaInline "hl.dsp.window.move({ direction = 'r' })") ]; }
 
       { _args = [ "${mainMod} + 1" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 1 })") ]; }
       { _args = [ "${mainMod} + 2" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 2 })") ]; }
@@ -72,8 +72,8 @@ in
       { _args = [ "${mainMod} + 8" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 8 })") ]; }
       { _args = [ "${mainMod} + 9" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 9 })") ]; }
       { _args = [ "${mainMod} + 0" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 10 })") ]; }
-      { _args = [ "${mainMod} + H" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 'e-1' })") ]; }
-      { _args = [ "${mainMod} + L" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 'e+1' })") ]; }
+      { _args = [ "${mainMod} + CTRL + H" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 'e-1' })") ]; }
+      { _args = [ "${mainMod} + CTRL + L" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 'e+1' })") ]; }
 
       { _args = [ "${mainMod} + SHIFT + 1" (lib.generators.mkLuaInline "hl.dsp.window.move({ workspace = 1 })") ]; }
       { _args = [ "${mainMod} + SHIFT + 2" (lib.generators.mkLuaInline "hl.dsp.window.move({ workspace = 2 })") ]; }
