@@ -26,5 +26,6 @@
     ./yazi.nix
     ./foliate.nix
     ./discord.nix
+    ./direnv.nix
   ];
 }
