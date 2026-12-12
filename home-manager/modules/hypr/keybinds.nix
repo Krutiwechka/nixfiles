@@ -7,25 +7,17 @@ let
   yazi = "kitty --class yazi yazi";
   menu = "rofi -show drun";
 
-  screenshotScript = pkgs.writeShellScript "hypr-screenshot" ''
-    dir="$HOME/Pictures/Screenshots"
-    mkdir -p "$dir"
-    file="$dir/screenshot_$(date +%F_%H-%M-%S).png"
-    geom=$(${pkgs.slurp}/bin/slurp)
-    if [ -n "$geom" ]; then
-      ${pkgs.grim}/bin/grim -g "$geom" "$file"
-      ${pkgs.wl-clipboard}/bin/wl-copy < "$file"
-    fi
-  '';
-
+  # hyprshot picks the region and saves, copies and notifies on its own;
+  # with shift the region goes through swappy first
   screenshotSwappyScript = pkgs.writeShellScript "hypr-screenshot-swappy" ''
     dir="$HOME/Pictures/Screenshots"
     mkdir -p "$dir"
     file="$dir/screenshot_$(date +%F_%H-%M-%S).png"
-    geom=$(${pkgs.slurp}/bin/slurp)
-    if [ -n "$geom" ]; then
-      ${pkgs.grim}/bin/grim -g "$geom" - | ${pkgs.swappy}/bin/swappy -f - -o "$file" && ${pkgs.wl-clipboard}/bin/wl-copy < "$file"
+    shot=$(mktemp --suffix=.png)
+    if ${pkgs.hyprshot}/bin/hyprshot -m region --raw > "$shot" && [ -s "$shot" ]; then
+      ${pkgs.swappy}/bin/swappy -f "$shot" -o "$file" && ${pkgs.wl-clipboard}/bin/wl-copy < "$file"
     fi
+    rm -f "$shot"
   '';
 in
 {
@@ -58,8 +50,9 @@ in
 
 	  { _args = [ "${mainMod} + SHIFT + R" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"hyprctl reload\")") ]; }
       { _args = [ "${mainMod} + SHIFT + Z" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"pkill waybar && waybar &\")") ]; }
-      { _args = [ "${mainMod} + S" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${screenshotScript}\")") ]; }
-      { _args = [ "${mainMod} + SHIFT + S" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${screenshotSwappyScript}\")") ]; }	  { _args = [ "${mainMod} + left" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'l' })") ]; }
+      { _args = [ "${mainMod} + S" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${pkgs.hyprshot}/bin/hyprshot -m region -o $HOME/Pictures/Screenshots\")") ]; }
+      { _args = [ "${mainMod} + SHIFT + S" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${screenshotSwappyScript}\")") ]; }
+      { _args = [ "${mainMod} + left" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'l' })") ]; }
       { _args = [ "${mainMod} + right" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'r' })") ]; }
       { _args = [ "${mainMod} + up" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'u' })") ]; }
       { _args = [ "${mainMod} + down" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'd' })") ]; }
