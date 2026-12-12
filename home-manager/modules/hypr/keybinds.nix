@@ -79,6 +79,8 @@ in
       { _args = [ "${mainMod} + 8" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 8 })") ]; }
       { _args = [ "${mainMod} + 9" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 9 })") ]; }
       { _args = [ "${mainMod} + 0" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 10 })") ]; }
+      { _args = [ "${mainMod} + H" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 'e-1' })") ]; }
+      { _args = [ "${mainMod} + L" (lib.generators.mkLuaInline "hl.dsp.focus({ workspace = 'e+1' })") ]; }
 
       { _args = [ "${mainMod} + SHIFT + 1" (lib.generators.mkLuaInline "hl.dsp.window.move({ workspace = 1 })") ]; }
       { _args = [ "${mainMod} + SHIFT + 2" (lib.generators.mkLuaInline "hl.dsp.window.move({ workspace = 2 })") ]; }
