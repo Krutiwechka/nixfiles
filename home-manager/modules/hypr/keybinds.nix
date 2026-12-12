@@ -7,14 +7,15 @@ let
   yazi = "kitty --class yazi yazi";
   menu = "rofi -show drun";
 
-  # hyprshot picks the region and saves, copies and notifies on its own;
+  # -z freezes the screen while the region is selected;
+  # hyprshot saves, copies and notifies on its own,
   # with shift the region goes through swappy first
   screenshotSwappyScript = pkgs.writeShellScript "hypr-screenshot-swappy" ''
     dir="$HOME/Pictures/Screenshots"
     mkdir -p "$dir"
     file="$dir/screenshot_$(date +%F_%H-%M-%S).png"
     shot=$(mktemp --suffix=.png)
-    if ${pkgs.hyprshot}/bin/hyprshot -m region --raw > "$shot" && [ -s "$shot" ]; then
+    if ${pkgs.hyprshot}/bin/hyprshot -m region -z --raw > "$shot" && [ -s "$shot" ]; then
       ${pkgs.swappy}/bin/swappy -f "$shot" -o "$file" && ${pkgs.wl-clipboard}/bin/wl-copy < "$file"
     fi
     rm -f "$shot"
@@ -50,7 +51,7 @@ in
 
 	  { _args = [ "${mainMod} + SHIFT + R" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"hyprctl reload\")") ]; }
       { _args = [ "${mainMod} + SHIFT + Z" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"pkill waybar && waybar &\")") ]; }
-      { _args = [ "${mainMod} + S" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${pkgs.hyprshot}/bin/hyprshot -m region -o $HOME/Pictures/Screenshots\")") ]; }
+      { _args = [ "${mainMod} + S" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${pkgs.hyprshot}/bin/hyprshot -m region -z -o $HOME/Pictures/Screenshots\")") ]; }
       { _args = [ "${mainMod} + SHIFT + S" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${screenshotSwappyScript}\")") ]; }
       { _args = [ "${mainMod} + H" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'l' })") ]; }
       { _args = [ "${mainMod} + J" (lib.generators.mkLuaInline "hl.dsp.focus({ direction = 'd' })") ]; }
