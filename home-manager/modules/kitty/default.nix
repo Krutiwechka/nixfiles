@@ -68,14 +68,23 @@
 		    "kitty_mod+s" = "paste_from_selection";
 		    "kitty_mod+o" = "pass_selection_to_program";
 
-		    "kitty_mod+up" = "scroll_line_up";
+		    "kitty_mod+k" = "scroll_line_up";
 		    "kitty_mod+page_up" = "scroll_page_up";
-		    "kitty_mod+down" = "scroll_line_down";
+		    "kitty_mod+j" = "scroll_line_down";
 		    "kitty_mod+home" = "scroll_home";
 		    "kitty_mod+end" = "scroll_end";
 		    "kitty_mod+z" = "scroll_to_prompt -1";
 		    "kitty_mod+x" = "scroll_to_prompt 1";
-		    "kitty_mod+h" = "show_scrollback";
+		    # h / l switch tabs, so scrollback and layouts moved to alt+h / alt+l
+		    "kitty_mod+alt+h" = "show_scrollback";
+		    "kitty_mod+h" = "previous_tab";
+		    "kitty_mod+l" = "next_tab";
+		    "kitty_mod+alt+l" = "next_layout";
+		    # the arrow keys no longer scroll or switch tabs
+		    "kitty_mod+left" = "no_op";
+		    "kitty_mod+down" = "no_op";
+		    "kitty_mod+up" = "no_op";
+		    "kitty_mod+right" = "no_op";
 		    "kitty_mod+g" = "show_last_command_output";
 
 			#"kitty_mod+n" = "launch --location=neighbor";
