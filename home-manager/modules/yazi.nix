@@ -31,8 +31,8 @@
 			# search
 			{ on = "F"; run = "search --via=fd"; desc = "Search file names (fd)"; }
 			{ on = "S"; run = "search --via=rg"; desc = "Search file contents (ripgrep)"; }
-			# toggle sort mode: mtime → alphabetical
-			{ on = [ "o" "s" ]; run = "sort mtime alphabetical"; desc = "Toggle sort: date ↔ name"; }
+			# toggle sort mode: mtime (date) → natural (human) → alphabetical (name)
+			{ on = [ "o" "s" ]; run = "sort mtime natural alphabetical"; desc = "Toggle sort: date ↔ natural ↔ name"; }
 		];
 	};
 
