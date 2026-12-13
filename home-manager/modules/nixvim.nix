@@ -136,6 +136,8 @@
         sources.default = [ "lsp" "path" "buffer" "snippets" ];
         # Tab accepts the selected entry and jumps through snippets
         keymap.preset = "super-tab";
+        # also accept with Ctrl+y like the default preset
+        keymap."<C-y>" = [ "select_and_accept" "fallback" ];
         # function arguments while typing, docs for the selected entry
         signature.enabled = true;
         completion.documentation.auto_show = true;
