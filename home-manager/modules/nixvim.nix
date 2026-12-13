@@ -26,6 +26,12 @@
       # :q with unsaved changes asks instead of failing
       confirm = true;
       updatetime = 250;
+
+      # indentation: 4 spaces everywhere
+      shiftwidth = 4;
+      tabstop = 4;
+      softtabstop = 4;
+      expandtab = true;
     };
 
     # the full diagnostic text under the cursor line, not only a sign
