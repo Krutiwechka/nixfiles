@@ -17,6 +17,12 @@
 			}
 		];
 
+		# default sort by modification time (newest first)
+		# press 'os' in yazi to toggle: mtime → alphabetical → extension → size → ...
+		settings.mgr.sort_by = "mtime";
+		settings.mgr.reverse = true;
+		settings.mgr.dir_first = true;
+
 		keymap.mgr.prepend_keymap = [
 			# quick access
 			{ on = [ "g" "d" ]; run = "cd ~/Downloads"; desc = "Go ~/Downloads"; }
@@ -25,6 +31,8 @@
 			# search
 			{ on = "F"; run = "search --via=fd"; desc = "Search file names (fd)"; }
 			{ on = "S"; run = "search --via=rg"; desc = "Search file contents (ripgrep)"; }
+			# toggle sort mode: mtime → alphabetical → extension → size → natural → ...
+			{ on = [ "o" "s" ]; run = "sort"; desc = "Cycle sort mode"; }
 		];
 	};
 
