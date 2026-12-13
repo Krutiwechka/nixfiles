@@ -70,6 +70,7 @@ let
     (extension "sponsorblock" "sponsorBlocker@ajay.app")
     (extension "veepn-free-fast-security-vpn" "{94ed9bbf-a1e2-4e58-81ae-cd16dad818d8}")
     (extension "bitwarden-password-manager" "{446900e4-71c2-419f-a6a7-df9c091e268b}")
+	    (extension "vimium-ff" "{d7742d87-e61d-4b78-b8a1-b469842139fa}")
   ];
 
 in
