@@ -187,6 +187,8 @@
 
     # file icons for bufferline, lualine and telescope
     plugins.web-devicons.enable = true;
+    # CSS color highlighting (#RRGGBB, rgb(), hsl(), etc.)
+    plugins.colorizer.enable = true;
     # LSP progress in the corner
     plugins.fidget.enable = true;
     # yazi in a floating window
