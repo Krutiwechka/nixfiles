@@ -46,6 +46,16 @@
       inlayHints = true;
       servers = {
         nil_ls.enable = true;
+        # CSS: properties, values, units, colors, media queries
+        cssls.enable = true;
+        # HTML: tags, attributes, events, linked CSS/JS
+        html.enable = true;
+        # Emmet: abbreviation expansion in HTML/CSS/JSX
+        emmet_language_server.enable = true;
+        # Tailwind CSS: class completion, hover preview, linting
+        tailwindcss.enable = true;
+        # Stylelint: CSS/SCSS/Less linting (needs .stylelintrc)
+        stylelint_lsp.enable = true;
       };
     };
 
