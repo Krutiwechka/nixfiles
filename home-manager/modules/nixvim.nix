@@ -1,4 +1,23 @@
 { pkgs, inputs, ... }:
+let
+  map = mode: key: action: desc: {
+    inherit mode key action;
+    options.desc = desc;
+  };
+  luaFn = code: { __raw = "function() ${code} end"; };
+  textobject = key: query: desc:
+    map [ "x" "o" ] key
+      (luaFn "require('nvim-treesitter-textobjects.select').select_textobject('${query}', 'textobjects')")
+      desc;
+  motion = key: fn: desc:
+    map [ "n" "x" "o" ] key
+      (luaFn "require('nvim-treesitter-textobjects.move').${fn}('@function.outer', 'textobjects')")
+      desc;
+  hunk = key: direction: desc:
+    map "n" key
+      (luaFn "if vim.wo.diff then vim.cmd.normal({ '${key}', bang = true }) else require('gitsigns').nav_hunk('${direction}') end")
+      desc;
+in
 {
   programs.nixvim = {
     enable = true;
@@ -124,10 +143,8 @@
 
     plugins.treesitter = {
       enable = true;
-      settings = {
-        highlight.enable = true;
-        indent.enable = true;
-      };
+      highlight.enable = true;
+      indent.enable = true;
       # only the languages in use instead of all grammars
       grammarPackages = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
         rust nix toml lua luadoc vim vimdoc json yaml markdown markdown_inline
@@ -241,83 +258,60 @@
     ];
 
     keymaps = [
-      { mode = "n"; key = "<leader>xx"; action = "<cmd>Trouble diagnostics toggle<CR>"; }
-      { mode = "n"; key = "<leader>rr"; action = "<cmd>RustLsp runnables<CR>"; }
-      { mode = "n"; key = "<leader>rt"; action = "<cmd>RustLsp testables<CR>"; }
-      { mode = "n"; key = "<leader>rd"; action = "<cmd>RustLsp debuggables<CR>"; }
-      { mode = "n"; key = "<leader>re"; action = "<cmd>RustLsp explainError<CR>"; options.desc = "Rust: explain error"; }
-      { mode = "n"; key = "<leader>ro"; action = "<cmd>RustLsp openDocs<CR>"; options.desc = "Rust: docs.rs for symbol"; }
-      { mode = "n"; key = "<leader>rm"; action = "<cmd>RustLsp expandMacro<CR>"; options.desc = "Rust: expand macro"; }
-      { mode = "n"; key = "<leader>rc"; action = "<cmd>RustLsp openCargo<CR>"; options.desc = "Rust: open Cargo.toml"; }
+      # general
+      (map "i" "jj" "<Esc>" "Leave insert mode")
+      (map "n" "<Esc>" "<cmd>nohlsearch<CR>" "Clear search highlight")
+      (map "n" "<leader>w" "<cmd>w<CR>" "Write")
+      (map "n" "<leader>q" "<cmd>q<CR>" "Quit")
+      (map "n" "<leader>e" "<cmd>Yazi<CR>" "Yazi")
+      (map "n" "<leader>xx" "<cmd>Trouble diagnostics toggle<CR>" "Diagnostics list")
+      # undo tree built into neovim
+      (map "n" "<leader>u" (luaFn "vim.cmd.packadd('nvim.undotree'); vim.cmd.Undotree()") "Undo tree")
+
+      # registers and clipboard ("x" mode, so snippet placeholders still accept a space)
+      (map "n" "x" "\"_x" "Delete char without yanking")
+      (map [ "n" "x" ] "<leader>d" "\"_d" "Delete without yanking")
+      (map [ "n" "x" ] "<leader>y" "\"+y" "Yank to clipboard")
+      (map [ "n" "x" ] "<leader>p" "\"+p" "Paste from clipboard")
+
+      # Rust (rustaceanvim)
+      (map "n" "<leader>rr" "<cmd>RustLsp runnables<CR>" "Rust: runnables")
+      (map "n" "<leader>rt" "<cmd>RustLsp testables<CR>" "Rust: testables")
+      (map "n" "<leader>rd" "<cmd>RustLsp debuggables<CR>" "Rust: debuggables")
+      (map "n" "<leader>re" "<cmd>RustLsp explainError<CR>" "Rust: explain error")
+      (map "n" "<leader>ro" "<cmd>RustLsp openDocs<CR>" "Rust: docs.rs for symbol")
+      (map "n" "<leader>rm" "<cmd>RustLsp expandMacro<CR>" "Rust: expand macro")
+      (map "n" "<leader>rc" "<cmd>RustLsp openCargo<CR>" "Rust: open Cargo.toml")
 
       # Cargo.toml (crates.nvim)
-      { mode = "n"; key = "<leader>cv"; action.__raw = "function() require('crates').show_versions_popup() end"; options.desc = "Crate versions"; }
-      { mode = "n"; key = "<leader>cu"; action.__raw = "function() require('crates').upgrade_crate() end"; options.desc = "Crate: upgrade"; }
-      { mode = "v"; key = "<leader>cU"; action.__raw = "function() require('crates').upgrade_crates() end"; options.desc = "Crates: upgrade selected"; }
-      { mode = "n"; key = "<leader>cA"; action.__raw = "function() require('crates').upgrade_all_crates() end"; options.desc = "Crates: upgrade all"; }
+      (map "n" "<leader>cv" (luaFn "require('crates').show_versions_popup()") "Crate versions")
+      (map "n" "<leader>cu" (luaFn "require('crates').upgrade_crate()") "Crate: upgrade")
+      (map "x" "<leader>cU" (luaFn "require('crates').upgrade_crates()") "Crates: upgrade selected")
+      (map "n" "<leader>cA" (luaFn "require('crates').upgrade_all_crates()") "Crates: upgrade all")
 
-      # debug: F5 picks a target when no session runs, then continues
-      {
-        mode = "n";
-        key = "<F5>";
-        action.__raw = ''
-          function()
-            local dap = require('dap')
-            if dap.session() then
-              dap.continue()
-            elseif vim.bo.filetype == 'rust' then
-              vim.cmd.RustLsp('debuggables')
-            else
-              dap.continue()
-            end
-          end
-        '';
-        options.desc = "Debug: start / continue";
-      }
-      { mode = "n"; key = "<F10>"; action.__raw = "function() require('dap').step_over() end"; options.desc = "Debug: step over"; }
-      { mode = "n"; key = "<F11>"; action.__raw = "function() require('dap').step_into() end"; options.desc = "Debug: step into"; }
-      { mode = "n"; key = "<F12>"; action.__raw = "function() require('dap').step_out() end"; options.desc = "Debug: step out"; }
-      { mode = "n"; key = "<leader>b"; action.__raw = "function() require('dap').toggle_breakpoint() end"; options.desc = "Debug: toggle breakpoint"; }
-
-      # file manager
-      { mode = "n"; key = "<leader>e"; action = "<cmd>Yazi<CR>"; options.desc = "Yazi"; }
-
-      # clear search highlight
-      { mode = "n"; key = "<Esc>"; action = "<cmd>nohlsearch<CR>"; }
-
-      # undo tree built into neovim
-      { mode = "n"; key = "<leader>u"; action.__raw = "function() vim.cmd.packadd('nvim.undotree'); vim.cmd.Undotree() end"; options.desc = "Undo tree"; }
-
-      { mode = "i"; key = "jj"; action = "<Esc>"; }
-
-      { mode = "n"; key = "<leader>w"; action = "<cmd>w<CR>"; }
-      { mode = "n"; key = "<leader>q"; action = "<cmd>q<CR>"; }
-
-      { mode = "n"; key = "x"; action = "\"_x"; }
-      { mode = "n"; key = "<leader>d"; action = "\"_d"; }
-      { mode = "v"; key = "<leader>d"; action = "\"_d"; }
-
-      { mode = "n"; key = "<leader>y"; action = "\"+y"; }
-      { mode = "v"; key = "<leader>y"; action = "\"+y"; }
-      { mode = "n"; key = "<leader>p"; action = "\"+p"; }
-      { mode = "v"; key = "<leader>p"; action = "\"+p"; }
+      # debug: in Rust F5 picks a target when no session runs, otherwise continues
+      (map "n" "<F5>" (luaFn "if vim.bo.filetype == 'rust' and not require('dap').session() then vim.cmd.RustLsp('debuggables') else require('dap').continue() end") "Debug: start / continue")
+      (map "n" "<F10>" (luaFn "require('dap').step_over()") "Debug: step over")
+      (map "n" "<F11>" (luaFn "require('dap').step_into()") "Debug: step into")
+      (map "n" "<F12>" (luaFn "require('dap').step_out()") "Debug: step out")
+      (map "n" "<leader>b" (luaFn "require('dap').toggle_breakpoint()") "Debug: toggle breakpoint")
 
       # git hunks
-      { mode = "n"; key = "]c"; action.__raw = "function() if vim.wo.diff then vim.cmd.normal({ ']c', bang = true }) else require('gitsigns').nav_hunk('next') end end"; options.desc = "Next hunk"; }
-      { mode = "n"; key = "[c"; action.__raw = "function() if vim.wo.diff then vim.cmd.normal({ '[c', bang = true }) else require('gitsigns').nav_hunk('prev') end end"; options.desc = "Previous hunk"; }
-      { mode = "n"; key = "<leader>hs"; action.__raw = "function() require('gitsigns').stage_hunk() end"; options.desc = "Stage hunk"; }
-      { mode = "n"; key = "<leader>hr"; action.__raw = "function() require('gitsigns').reset_hunk() end"; options.desc = "Reset hunk"; }
-      { mode = "n"; key = "<leader>hp"; action.__raw = "function() require('gitsigns').preview_hunk() end"; options.desc = "Preview hunk"; }
+      (hunk "]c" "next" "Next hunk")
+      (hunk "[c" "prev" "Previous hunk")
+      (map "n" "<leader>hs" (luaFn "require('gitsigns').stage_hunk()") "Stage hunk")
+      (map "n" "<leader>hr" (luaFn "require('gitsigns').reset_hunk()") "Reset hunk")
+      (map "n" "<leader>hp" (luaFn "require('gitsigns').preview_hunk()") "Preview hunk")
 
-      # treesitter text objects
-      { mode = [ "x" "o" ]; key = "af"; action.__raw = "function() require('nvim-treesitter-textobjects.select').select_textobject('@function.outer', 'textobjects') end"; options.desc = "Around function"; }
-      { mode = [ "x" "o" ]; key = "if"; action.__raw = "function() require('nvim-treesitter-textobjects.select').select_textobject('@function.inner', 'textobjects') end"; options.desc = "Inside function"; }
-      { mode = [ "x" "o" ]; key = "ac"; action.__raw = "function() require('nvim-treesitter-textobjects.select').select_textobject('@class.outer', 'textobjects') end"; options.desc = "Around struct/enum/impl"; }
-      { mode = [ "x" "o" ]; key = "ic"; action.__raw = "function() require('nvim-treesitter-textobjects.select').select_textobject('@class.inner', 'textobjects') end"; options.desc = "Inside struct/enum/impl"; }
-      { mode = [ "x" "o" ]; key = "aa"; action.__raw = "function() require('nvim-treesitter-textobjects.select').select_textobject('@parameter.outer', 'textobjects') end"; options.desc = "Around argument"; }
-      { mode = [ "x" "o" ]; key = "ia"; action.__raw = "function() require('nvim-treesitter-textobjects.select').select_textobject('@parameter.inner', 'textobjects') end"; options.desc = "Inside argument"; }
-      { mode = [ "n" "x" "o" ]; key = "]m"; action.__raw = "function() require('nvim-treesitter-textobjects.move').goto_next_start('@function.outer', 'textobjects') end"; options.desc = "Next function"; }
-      { mode = [ "n" "x" "o" ]; key = "[m"; action.__raw = "function() require('nvim-treesitter-textobjects.move').goto_previous_start('@function.outer', 'textobjects') end"; options.desc = "Previous function"; }
+      # treesitter text objects and motions
+      (textobject "af" "@function.outer" "Around function")
+      (textobject "if" "@function.inner" "Inside function")
+      (textobject "ac" "@class.outer" "Around struct/enum/impl")
+      (textobject "ic" "@class.inner" "Inside struct/enum/impl")
+      (textobject "aa" "@parameter.outer" "Around argument")
+      (textobject "ia" "@parameter.inner" "Inside argument")
+      (motion "]m" "goto_next_start" "Next function")
+      (motion "[m" "goto_previous_start" "Previous function")
     ];
   };
 }

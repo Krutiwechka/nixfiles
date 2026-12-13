@@ -17,10 +17,10 @@
 			}
 		];
 
-		# default sort by modification time (newest first, because reverse = true)
+		# default sort by modification time (newest first, because sort_reverse = true)
 		settings.mgr.sort_by = "mtime";
-		settings.mgr.reverse = true;
-		settings.mgr.dir_first = true;
+		settings.mgr.sort_reverse = true;
+		settings.mgr.sort_dir_first = true;
 
 		keymap.mgr.prepend_keymap = [
 			# quick access
@@ -30,8 +30,6 @@
 			# search
 			{ on = "F"; run = "search --via=fd"; desc = "Search file names (fd)"; }
 			{ on = "S"; run = "search --via=rg"; desc = "Search file contents (ripgrep)"; }
-			# toggle sort mode: mtime (newest first) → natural → alphabetical
-			{ on = [ "o" "s" ]; run = "sort mtime natural alphabetical"; desc = "Toggle sort: date↓ ↔ natural ↔ name"; }
 		];
 	};
 
