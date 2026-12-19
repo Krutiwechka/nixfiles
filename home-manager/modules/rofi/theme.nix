@@ -15,7 +15,7 @@ in {
       background-color = mkLiteral "@bg-col";
       text-color       = mkLiteral "@fg-col";
 
-      font = "FiraCode Mono Medium 12";
+      font = "FiraCode Nerd Font Mono Medium 12";
     };
 
     "window" = {
@@ -47,7 +47,7 @@ in {
     "prompt" = {
       background-color = mkLiteral "transparent";
       text-color = mkLiteral "@border-col";
-      font = "FiraCode Mono Bold 12";
+      font = "FiraCode Nerd Font Mono Bold 12";
     };
 
     "entry" = {

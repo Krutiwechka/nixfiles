@@ -4,7 +4,7 @@
 
     settings = {
       modes = [ "drun" "filebrowser" "run" "ssh" ];
-      font = "FiraCode Mono Medium 12";
+      font = "FiraCode Nerd Font Mono Medium 12";
       location = 0; # center
       xoffset = 0;
       yoffset = 0;
