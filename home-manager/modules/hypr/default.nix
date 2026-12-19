@@ -8,5 +8,6 @@
 		./hyprpaper.nix
 		./hypridle.nix
 		./main.nix
+		./hyprlock.nix
 	];
 }
