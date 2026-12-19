@@ -88,6 +88,13 @@
                     halign = "center";
                     valign = "center";
                     position = "0, 100";
+
+                    # wider and darker than the clock's, so the grey text
+                    # stays readable on the bright wallpaper
+                    shadow_passes = 2;
+                    shadow_size = 5;
+                    shadow_boost = 1.5;
+                    shadow_color = "rgb(0D0726)";
                 }
             ];
         };
