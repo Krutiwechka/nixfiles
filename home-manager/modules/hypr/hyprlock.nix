@@ -84,16 +84,14 @@
                     text_align = "center";
                     font_family = "FiraCode Nerd Font Mono";
                     font_size = 28;
-                    color = "rgb(6C7086)";
+                    color = "rgb(CDC1C9)";
                     halign = "center";
                     valign = "center";
                     position = "0, 100";
 
-                    # wider and darker than the clock's, so the grey text
-                    # stays readable on the bright wallpaper
-                    shadow_passes = 2;
-                    shadow_size = 5;
-                    shadow_boost = 1.5;
+                    shadow_passes = 1;
+                    shadow_size = 3;
+                    shadow_boost = 1.2;
                     shadow_color = "rgb(0D0726)";
                 }
             ];
