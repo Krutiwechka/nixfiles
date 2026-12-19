@@ -43,7 +43,7 @@
                     rounding = 0;
                     # the placeholder is drawn at a quarter of the field height,
                     # so the icon only gets a normal size through an explicit one
-                    placeholder_text = "<span size=\"25pt\">󰌾</span>";
+                    placeholder_text = "<span size=\"20pt\">󰌾</span>";
 
                     # rofi: border, background, text
                     outer_color = "rgba(A64D82ff)";
