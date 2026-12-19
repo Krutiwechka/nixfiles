@@ -13,7 +13,7 @@
                     monitor = "";
                     # hyprlock resolves relative paths from its working directory,
                     # not from the config, so the path is absolute like in hyprpaper
-                    path = "~/.dotfiles/home-manager/modules/hypr/wallpapers/wallpaper1.png";
+                    path = "~/.dotfiles/home-manager/modules/hypr/wallpapers/wallpaper2.jpeg";
                     blur_passes = 3;
                     blur_size = 6;
                 }
