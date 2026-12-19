@@ -65,6 +65,7 @@
 	  automatic = true;
 	  dates = [ "weekly" ];
 	};	
+	security.pam.services.hyprlock = true;
 ##############################################
 system.stateVersion = "26.05"; #don't touch :D
 ##############################################
