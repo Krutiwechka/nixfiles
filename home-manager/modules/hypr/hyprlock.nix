@@ -14,8 +14,8 @@
                     # hyprlock resolves relative paths from its working directory,
                     # not from the config, so the path is absolute like in hyprpaper
                     path = "~/.dotfiles/home-manager/modules/hypr/wallpapers/wallpaper2.jpeg";
-                    blur_passes = 3;
-                    blur_size = 6;
+                    blur_passes = 2;
+                    blur_size = 4;
                 }
             ];
 
@@ -43,7 +43,7 @@
                     rounding = 0;
                     # the placeholder is drawn at a quarter of the field height,
                     # so the icon only gets a normal size through an explicit one
-                    placeholder_text = "<span size=\"30pt\">󰌾</span>";
+                    placeholder_text = "<span size=\"25pt\">󰌾</span>";
 
                     # rofi: border, background, text
                     outer_color = "rgba(A64D82ff)";
