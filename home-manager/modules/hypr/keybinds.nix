@@ -39,6 +39,8 @@ in
       { _args = [ "${mainMod} + T" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${terminal}\")") ]; }
       { _args = [ "${mainMod} + Q" (lib.generators.mkLuaInline "hl.dsp.window.close()") ]; }
       { _args = [ "${mainMod} + M" (lib.generators.mkLuaInline "hl.dsp.exit()") ]; }
+      # SUPER+L is taken by focus right, so the screen lock sits on Escape
+      { _args = [ "${mainMod} + ESCAPE" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"pidof hyprlock || hyprlock\")") ]; }
       { _args = [ "${mainMod} + E" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${yazi}\")") ]; }
       { _args = [ "${mainMod} + SHIFT + E" (lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"${fileManager}\")") ]; }
       { _args = [ "${mainMod} + SPACE" (lib.generators.mkLuaInline "hl.dsp.window.float({ action = \"toggle\" })") ]; }
